@@ -1,0 +1,31 @@
+version: '2'
+
+services:
+  ui:
+    image: 'booking_ui'
+    build:
+      context: .
+    ports:
+      - "80:80"
+    container_name: booking_ui_1
+    depends_on:
+      - app
+
+  app:
+    image: dotnet_booking_api
+    build:
+      context: .
+    ports:
+      - "8080:8080"
+    container_name: booking_api_1
+    depends_on:
+      - db
+
+  db:
+    image: 'postgres:17.2-alpine'
+    ports: 
+      - "5432:5432"
+    container_name: db
+    environment:
+      - POSTGRES_USER=compose-postgres
+      - POSTGRES_PASSWORD=compose-postgres
